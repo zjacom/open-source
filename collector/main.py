@@ -62,10 +62,10 @@ async def run_collecting(url: str):
         url: GitHub 저장소 URL
     """
     try:
-        import fetch_all_issues as collector
+        from core import fetch_all_issues
 
         logger.info(f"[collector] 수집 시작: {url}")
-        project_name = collector.main(url)
+        project_name = fetch_all_issues.main(url)
         logger.info(f"[collector] 수집 완료: project_name={project_name}")
     except Exception as e:
         logger.error(f"[collector] 작업 중 에러 발생: {str(e)}", exc_info=True)
@@ -101,7 +101,7 @@ async def run_analysis(project_name: str):
         project_name: 프로젝트 이름
     """
     try:
-        import run_llama_model
+        from core import run_llama_model
 
         logger.info(f"[collector] 분석 시작: project={project_name}")
         run_llama_model.main(project_name)
