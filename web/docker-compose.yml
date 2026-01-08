@@ -1,0 +1,17 @@
+# Web 서비스만 실행하는 Docker Compose 파일
+# 사용법: cd web && docker-compose up -d
+
+services:
+  web:
+    build: .
+    container_name: web-dev
+    env_file:
+      - .env
+    volumes:
+      - .:/app/web
+    ports:
+      - "18001:8000"
+    restart: unless-stopped
+    # 외부 서비스에 의존 (postgres는 별도로 실행 필요)
+
+

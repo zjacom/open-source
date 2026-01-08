@@ -1,0 +1,19 @@
+# Crawling 전용 FastAPI 서버 Docker Compose 파일
+# 사용법: cd crawling && docker-compose up -d
+
+services:
+  collector-api:
+    build: .
+    container_name: collector-api
+    env_file:
+      - .env
+
+    volumes:
+      - .:/app/collector
+
+    ports:
+      - "18002:8000"
+
+    restart: unless-stopped
+
+

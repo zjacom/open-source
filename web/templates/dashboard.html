@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 이슈 분석 대시보드</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="page-header">
+            <div class="header-left">
+                <h1 id="dashboard-title">
+                    <img id="dashboard-icon" class="dashboard-icon" src="/static/logo.png" alt="로고">
+                    <span id="dashboard-title-text">GitHub 이슈 분석 대시보드</span>
+                </h1>
+            </div>
+            <div class="header-right">
+                <!-- 필터 영역 -->
+                <div class="header-filters">
+                    <!-- 프로젝트 선택 (검색 가능) -->
+                    <div class="header-filter-item">
+                        <div class="searchable-select">
+                            <input 
+                                type="text" 
+                                id="project-search" 
+                                class="searchable-select-input header-input"
+                                placeholder="프로젝트 검색..."
+                                autocomplete="off"
+                            >
+                            <div id="project-dropdown" class="searchable-select-dropdown" style="display: none;">
+                                <div class="searchable-select-option" data-value="">전체</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 기여 적합성 필터 -->
+                    <div class="header-filter-item">
+                        <select id="contribution-select" class="filter-select header-select" disabled>
+                            <option value="">기여 적합성</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 이슈 난이도 필터 -->
+                    <div class="header-filter-item">
+                        <select id="difficulty-select" class="filter-select header-select" disabled>
+                            <option value="">이슈 난이도</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 필터 초기화 버튼 -->
+                    <div class="header-filter-item">
+                        <button id="reset-filters-btn" class="header-button">초기화</button>
+                    </div>
+                    
+                    <!-- 프로젝트 등록 -->
+                    <div class="header-filter-item" style="display: none;">
+                        <input 
+                            type="text" 
+                            id="github-url-input" 
+                            class="github-input header-input"
+                            placeholder="GitHub URL..."
+                        >
+                        <button id="process-btn" class="header-button process-button" disabled>등록</button>
+                    </div>
+                </div>
+                <div id="process-message" class="message" style="display: none;"></div>
+            </div>
+        </header>
+        
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            
+            <div id="info-message" class="info-message" style="display: none;">
+                <p>🎯 <strong>분석할 프로젝트를 선택해주세요!</strong></p>
+                <p>상단 필터에서 관심 있는 오픈소스 프로젝트를 선택하면, 해당 프로젝트의 GitHub 이슈 분석 결과를 확인할 수 있습니다.</p>
+                <p style="margin-top: 16px;">만약 분석할 프로젝트가 없다면 새로 생성해주세요!</p>
+                <button id="create-project-btn" class="create-project-button">생성</button>
+            </div>
+            
+            <div id="issues-section" style="display: none;">
+                <!-- 이슈 리스트 -->
+                <div id="issues-container"></div>
+                
+                <!-- 페이징 (하단) -->
+                <div class="pagination-container">
+                    <div class="pagination-wrapper">
+                        <div class="pagination-info">
+                            <span id="page-info"></span>
+                        </div>
+                        <div class="pagination-controls">
+                            <button id="page-prev" class="pagination-btn" disabled>‹ 이전</button>
+                            <div class="pagination-input-group">
+                                <label for="page-select">페이지</label>
+                                <input 
+                                    type="number" 
+                                    id="page-select" 
+                                    min="1" 
+                                    value="1"
+                                    class="page-input"
+                                >
+                                <span class="page-total">/ <span id="page-total">1</span></span>
+                            </div>
+                            <button id="page-next" class="pagination-btn">다음 ›</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="loading" class="loading" style="display: none;">
+                <p>로딩 중...</p>
+            </div>
+            
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- 이슈 상세 모달 -->
+    <div id="issueModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <!-- 프로젝트 생성 모달 -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="if(typeof closeProjectModal === 'function') closeProjectModal();">&times;</span>
+            <div class="modal-title">새 프로젝트 생성</div>
+            <div class="modal-divider"></div>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label for="project-url-input">프로젝트 URL</label>
+                    <input 
+                        type="text" 
+                        id="project-url-input" 
+                        class="form-input"
+                        placeholder="https://github.com/owner/repo"
+                    >
+                </div>
+                <div id="project-modal-message" class="modal-message" style="display: none;"></div>
+                <button id="project-submit-btn" class="modal-button">생성</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
+

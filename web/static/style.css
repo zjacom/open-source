@@ -1,0 +1,1213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f6f8fa;
+    color: #24292f;
+    line-height: 1.5;
+}
+
+.container {
+    min-height: 100vh;
+}
+
+/* 헤더 */
+.page-header {
+    background: #ffffff;
+    border-bottom: 1px solid #d1d9e0;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-left {
+    flex: 1;
+}
+
+.header-left h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #24292f;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-icon {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    user-select: none;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    display: block;
+}
+
+.dashboard-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    display: block;
+}
+
+.dashboard-icon:hover {
+    opacity: 0.7;
+}
+
+.dashboard-title-text {
+    display: inline;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.header-filter-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.header-input {
+    width: 200px;
+    padding: 5px 12px;
+    font-size: 14px;
+}
+
+.header-select {
+    padding: 5px 12px;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+.header-button {
+    padding: 5px 16px;
+    background: #f6f8fa;
+    color: #24292f;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.header-button:hover:not(:disabled) {
+    background: #f3f4f6;
+}
+
+.header-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.header-button.process-button {
+    background: #2da44e;
+    color: white;
+    border-color: #2da44e;
+}
+
+.header-button.process-button:hover:not(:disabled) {
+    background: #2c974b;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+    color: #24292f;
+    font-weight: 600;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #24292f;
+    font-size: 14px;
+}
+
+.filter-select,
+.github-input {
+    width: 100%;
+    padding: 5px 12px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.15s ease;
+    background: #ffffff;
+    color: #24292f;
+}
+
+.filter-select:focus,
+.github-input:focus {
+    outline: none;
+    border-color: #0969da;
+    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+}
+
+.filter-select:disabled {
+    background-color: #f6f8fa;
+    cursor: not-allowed;
+    color: #656d76;
+}
+
+/* 검색 가능한 셀렉트 박스 */
+.searchable-select {
+    position: relative;
+    width: 100%;
+}
+
+.searchable-select-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    background: white;
+    cursor: text;
+}
+
+.searchable-select-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.searchable-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.searchable-select-option {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #2c3e50;
+    transition: background-color 0.2s;
+}
+
+.searchable-select-option:hover {
+    background-color: #f8f9fa;
+}
+
+.searchable-select-option:first-child {
+    border-radius: 6px 6px 0 0;
+}
+
+.searchable-select-option:last-child {
+    border-radius: 0 0 6px 6px;
+}
+
+.searchable-select-option.disabled {
+    color: #6c757d;
+    cursor: not-allowed;
+    font-style: italic;
+}
+
+.searchable-select-option.disabled:hover {
+    background-color: transparent;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #d1d9e0;
+    margin: 24px 0;
+}
+
+.reset-button {
+    width: 100%;
+    padding: 10px 16px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reset-button:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+}
+
+.reset-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(108, 117, 125, 0.2);
+}
+
+.process-button {
+    width: 100%;
+    padding: 8px 16px;
+    margin-top: 12px;
+    background: #2da44e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.process-button:hover:not(:disabled) {
+    background: #2c974b;
+}
+
+.process-button:disabled {
+    background: #94d3a2;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.message.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* 메인 콘텐츠 */
+.main-content {
+    padding: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    background-color: #f6f8fa;
+    min-height: calc(100vh - 73px);
+}
+
+
+.project-name-highlight {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95em;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+    margin: 0 6px;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    vertical-align: middle;
+    line-height: 1;
+    height: 1.5em;
+}
+
+.info-message {
+    background: #e7f3ff;
+    border: 1px solid #b3d9ff;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    color: #004085;
+}
+
+.info-message p {
+    margin: 8px 0;
+}
+
+.create-project-button {
+    margin-top: 16px;
+    padding: 10px 24px;
+    background: #2da44e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.create-project-button:hover {
+    background: #2c974b;
+}
+
+.create-project-button:active {
+    background: #238636;
+}
+
+.selected-issue-section {
+    margin: 20px 0;
+}
+
+.selected-issue-section h3 {
+    margin-bottom: 16px;
+    color: #2c3e50;
+}
+
+.checkbox-container {
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.close-button {
+    padding: 10px 20px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.close-button:hover {
+    background: #5a6268;
+}
+
+.pagination-container {
+    margin: 40px 0 20px 0;
+    padding: 24px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.pagination-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination-btn {
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #495057;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.pagination-btn:disabled {
+    background: #f5f5f5;
+    color: #adb5bd;
+    border-color: #e9ecef;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.pagination-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+}
+
+.pagination-input-group label {
+    font-weight: 500;
+    color: #495057;
+    font-size: 14px;
+}
+
+.page-input {
+    width: 60px;
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color 0.3s;
+}
+
+.page-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.page-total {
+    color: #6c757d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#page-info {
+    color: #495057;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 이슈 리스트 (GitHub 스타일) */
+#issues-container {
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    background: #f6f8fa;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.issues-empty {
+    padding: 48px;
+    text-align: center;
+    color: #656d76;
+    font-size: 14px;
+}
+
+.issue-item {
+    border-top: 1px solid #d1d9e0;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    background: #f6f8fa;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.issue-item:first-child {
+    border-top: none;
+}
+
+.issue-item:hover {
+    background: #e7ebef;
+}
+
+.issue-item-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #1a7f37;
+}
+
+.issue-status-icon {
+    vertical-align: text-bottom;
+}
+
+.issue-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.issue-item-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.issue-item-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.issue-title-text {
+    color: #24292f;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: break-word;
+    cursor: pointer;
+}
+
+.issue-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.issue-meta-item {
+    color: #656d76;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.issue-label {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.contribution-label {
+    background-color: #ddf4ff;
+    color: #0969da;
+    border: 1px solid #b6e3ff;
+}
+
+.difficulty-label {
+    background-color: #fff8c5;
+    color: #9a6700;
+    border: 1px solid #fae17d;
+}
+
+.issue-date {
+    color: #656d76;
+    font-size: 12px;
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 32px;
+    width: 80%;
+    max-width: 900px;
+    border-radius: 8px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 16px;
+}
+
+.modal-divider {
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
+}
+
+.modal-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.modal-section-content {
+    font-size: 14px;
+    color: #495057;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.modal-button {
+    margin-top: 12px;
+    padding: 12px 24px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.modal-button:hover {
+    background: #1d4ed8;
+}
+
+.modal-info-box {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f0f9ff;
+    border-radius: 8px;
+    border-left: 4px solid #3b82f6;
+}
+
+.modal-info-box p {
+    margin: 0;
+    color: #1e40af;
+    font-size: 14px;
+}
+
+.modal-checkbox-container {
+    margin: 16px 0 8px 0;
+    padding: 0;
+}
+
+.modal-checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: #2c3e50;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+    position: relative;
+    padding-left: 40px;
+}
+
+.modal-checkbox-label:hover {
+    color: #007bff;
+}
+
+.modal-checkbox-label input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.modal-checkbox-label span {
+    position: relative;
+}
+
+/* 커스텀 체크박스 박스 - 기본 상태 */
+.modal-checkbox-label span::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 2px solid #6c757d;
+    border-radius: 6px;
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+.modal-checkbox-label:hover span::before {
+    border-color: #007bff;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* 체크된 상태의 박스 */
+.modal-checkbox-label input[type="checkbox"]:checked + span::before {
+    border: 2px solid #007bff;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* 체크마크 */
+.modal-checkbox-label span::after {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.modal-checkbox-label input[type="checkbox"]:checked + span::after {
+    content: '✓';
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+    animation: checkmark 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes checkmark {
+    0% {
+        transform: translateY(-50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-50%) scale(1.2);
+    }
+    100% {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-checkbox-label input[type="checkbox"]:focus + span::before {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.modal-message {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.modal-message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.modal-message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.modal-message.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* 프로젝트 생성 모달 폼 */
+.modal-form {
+    padding: 20px 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #24292f;
+    font-size: 14px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #0969da;
+    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+}
+
+.form-input.input-error {
+    border-color: #d1242f;
+    box-shadow: 0 0 0 3px rgba(209, 36, 47, 0.1);
+}
+
+.form-input.input-error:focus {
+    border-color: #d1242f;
+    box-shadow: 0 0 0 3px rgba(209, 36, 47, 0.2);
+}
+
+/* 로딩 및 에러 */
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #6c757d;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 16px;
+    border-radius: 6px;
+    border: 1px solid #f5c6cb;
+    margin: 20px 0;
+}
+
+/* 다크 모드 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #0d1117;
+        color: #c9d1d9;
+    }
+    
+    .filter-select,
+    .github-input {
+        background: #0d1117;
+        border-color: #30363d;
+        color: #c9d1d9;
+    }
+    
+    .searchable-select-input {
+        background: #0d1117;
+        border-color: #30363d;
+        color: #c9d1d9;
+    }
+    
+    .searchable-select-dropdown {
+        background: #161b22;
+        border-color: #30363d;
+    }
+    
+    .searchable-select-option {
+        color: #c9d1d9;
+    }
+    
+    .searchable-select-option:hover {
+        background-color: #1f2329;
+    }
+    
+    .searchable-select-option.disabled {
+        color: #6e7681;
+    }
+    
+    .main-content {
+        background: #0d1117;
+    }
+    
+    #issues-container {
+        background: #161b22;
+        border-color: #30363d;
+    }
+    
+    #issues-container {
+        background: #0d1117;
+        border-color: #30363d;
+    }
+    
+    .issue-item {
+        background: #0d1117;
+        border-color: #21262d;
+    }
+    
+    .issue-item:hover {
+        background: #161b22;
+    }
+    
+    .issue-title-text {
+        color: #ffffff;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3 {
+        color: #c9d1d9;
+    }
+    
+    .project-name-highlight {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    
+    .issue-card {
+        background: linear-gradient(135deg, #111827 0%, #020617 100%);
+        border-color: #1f2937;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    }
+    
+    .issue-title {
+        color: #e5e7eb;
+    }
+    
+    .issue-meta {
+        color: #9ca3af;
+    }
+    
+    .modal-content {
+        background: #020617;
+        color: #e5e7eb;
+    }
+    
+    .modal-title,
+    .modal-section-title {
+        color: #e5e7eb;
+    }
+    
+    .modal-section-content {
+        color: #e5e7eb;
+    }
+    
+    .checkbox-container {
+        background: #1f2937;
+    }
+    
+    .checkbox-label {
+        color: #e5e7eb;
+    }
+    
+    .modal-checkbox-container {
+        background: transparent;
+        border: none;
+    }
+    
+    .modal-checkbox-label {
+        color: #e5e7eb;
+    }
+    
+    .modal-checkbox-label:hover {
+        color: #60a5fa;
+    }
+    
+    .modal-checkbox-label span::before {
+        border-color: #6b7280;
+        background: #1f2937;
+    }
+    
+    .modal-checkbox-label:hover span::before {
+        border-color: #60a5fa;
+        box-shadow: 0 4px 8px rgba(96, 165, 250, 0.3);
+    }
+    
+    .modal-checkbox-label input[type="checkbox"]:checked + span::before {
+        border-color: #60a5fa;
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4);
+    }
+    
+    .pagination-container {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .pagination-info {
+        color: #9ca3af;
+    }
+    
+    .pagination-btn {
+        background: #1f2937;
+        color: #e5e7eb;
+        border-color: #374151;
+    }
+    
+    .pagination-btn:hover:not(:disabled) {
+        background: #3b82f6;
+        color: white;
+        border-color: #3b82f6;
+    }
+    
+    .pagination-btn:disabled {
+        background: #111827;
+        color: #4b5563;
+        border-color: #1f2937;
+    }
+    
+    .pagination-input-group {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .pagination-input-group label {
+        color: #e5e7eb;
+    }
+    
+    .page-input {
+        background: #111827;
+        border-color: #374151;
+        color: #e5e7eb;
+    }
+    
+    .page-input:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    
+    .page-total {
+        color: #9ca3af;
+    }
+    
+    #page-info {
+        color: #e5e7eb;
+    }
+    
+    .reset-button {
+        background: #4b5563;
+    }
+    
+    .reset-button:hover {
+        background: #374151;
+        box-shadow: 0 2px 8px rgba(75, 85, 99, 0.4);
+    }
+    
+    .create-project-button {
+        background: #238636;
+    }
+    
+    .create-project-button:hover {
+        background: #2c974b;
+    }
+    
+    .form-group label {
+        color: #c9d1d9;
+    }
+    
+    .form-input {
+        background: #0d1117;
+        border-color: #30363d;
+        color: #c9d1d9;
+    }
+    
+    .form-input:focus {
+        border-color: #58a6ff;
+        box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+    }
+    
+    .form-input.input-error {
+        border-color: #f85149;
+        box-shadow: 0 0 0 3px rgba(248, 81, 73, 0.2);
+    }
+    
+    .form-input.input-error:focus {
+        border-color: #f85149;
+        box-shadow: 0 0 0 3px rgba(248, 81, 73, 0.3);
+    }
+    
+    .issue-item-icon {
+        color: #3fb950;
+    }
+}
+

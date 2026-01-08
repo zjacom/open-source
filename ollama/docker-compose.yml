@@ -1,0 +1,17 @@
+# Ollama 모델 서버 Docker Compose 파일
+# 사용법: cd ollama && docker-compose up -d
+
+services:
+  # 실제 LLM을 호스팅하는 Ollama 서버 컨테이너
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    volumes:
+      # 로컬 모델 캐시를 유지하기 위한 볼륨 (경로는 필요에 따라 조정 가능)
+      - ./ollama_models:/root/.ollama
+      # Entrypoint 스크립트 마운트
+      - ./docker-entrypoint.sh:/docker-entrypoint.sh
+    ports:
+      - "11434:11434"
+    entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
+    restart: unless-stopped
